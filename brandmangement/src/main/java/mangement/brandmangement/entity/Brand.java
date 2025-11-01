@@ -1,6 +1,8 @@
 package mangement.brandmangement.entity;
 
 
+
+
 import jakarta.persistence.*;
 import jakarta.validation.constraints.NotBlank;
 import lombok.Getter;
@@ -12,6 +14,7 @@ import java.util.*;
 @Entity
 @Table(name = "brands")
 public class Brand {
+
     @Id
     private Long id;
 
@@ -29,6 +32,6 @@ public class Brand {
     @OneToMany(mappedBy = "brand", cascade = CascadeType.ALL, orphanRemoval = true)
     private List<BrandImage> images = new ArrayList<>();
 
-    // getters and setters
+    public Brand() {}
+    // getters and setters...
 }
-
